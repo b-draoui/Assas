@@ -45,7 +45,7 @@ Results of the Terraform version, on 24 December 2026:
 
 Every attempt was logged: 30 out of 30 for the first attack, then 12 failed passwords out of 12 and 1 successful login for the second. Each delay comes from a single test, so it is not an average. The version I built by hand took 6 min 25 s for the first rule.
 
-Each rule raised three alerts for one attack, because its 15-minute windows overlap. Grouping should turn them into one incident per rule. It did for rules 1 and 3, but rule 2 ended up with two incidents. I suspect Microsoft Defender's own alert correlation, so the rule descriptions now start with the `#DONT_CORR#` tag, which excludes them from it. This fix has not been tested yet.
+Each rule raised three alerts for one attack, because its 15-minute windows overlap. Grouping should turn them into one incident per rule. It did for rules 1 and 3, but rule 2 ended up with two incidents. I suspect Microsoft Defender's own alert correlation, so the rule descriptions now start with the `#DONT_CORR#` tag, which excludes them from it. Tested on 1 January 2027: each rule now produces a single incident (rule 2 no longer splits in two).
 
 **An incident from the version built by hand**
 
